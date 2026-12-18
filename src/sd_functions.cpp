@@ -707,9 +707,7 @@ static bool installFromSdDynamic(
                     {"Restore Data",  [&]() { choice = 0; }},
                     {"Fresh Install", [&]() { choice = 1; }},
                 };
-                displayRedStripe(
-                    "Previous backup found. Restore?", getComplementaryColor(BGCOLOR), ALCOLOR, true, 8
-                );
+                displayRedStripe("Previous backup found. Restore?");
                 loopOptions(opts);
                 shouldRestore = (choice == 0);
             } else {

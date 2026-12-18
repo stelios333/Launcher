@@ -153,7 +153,7 @@ bool confirmAppDelete(const String &title) {
         {"Delete", [&]() { confirmed = true; } },
         {"Cancel", [&]() { confirmed = false; }},
     };
-    displayRedStripe(title, getComplementaryColor(BGCOLOR), ALCOLOR, true, 8);
+    displayRedStripe(title);
     loopOptions(confirmOptions);
     return confirmed;
 }
@@ -523,13 +523,7 @@ bool launcherDeleteAppByLabel(const char *label) {
                 {"Remove Without Backup", [&]() { choice = 1; }},
                 {"Cancel",                [&]() { choice = 2; }},
             };
-            displayRedStripe(
-                (String("Backup data for ") + appName + "?").c_str(),
-                getComplementaryColor(BGCOLOR),
-                ALCOLOR,
-                true,
-                8
-            );
+            displayRedStripe((String("Backup data for ") + appName + "?").c_str());
             loopOptions(opts);
             if (choice == 2) return false;
             if (choice == 0) {
@@ -654,7 +648,7 @@ static void restoreLastDataForApp(const String &appNum) {
         {"Restore", [&]() { choice = 0; }},
         {"Cancel",  [&]() { choice = 1; }},
     };
-    displayRedStripe("Overwrite current data?", getComplementaryColor(BGCOLOR), ALCOLOR, true, 8);
+    displayRedStripe("Overwrite current data?");
     loopOptions(opts);
     if (choice != 0) return;
 
